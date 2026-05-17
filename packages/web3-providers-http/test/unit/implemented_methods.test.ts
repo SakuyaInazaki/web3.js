@@ -23,13 +23,14 @@ jest.setMock('cross-fetch', fetchMock);
 /* eslint-disable-next-line import/first */
 import { Web3APIPayload, EthExecutionAPI } from 'web3-types';
 /* eslint-disable-next-line import/first */
-import { ResponseError } from 'web3-errors';
+import { OperationTimeoutError, ResponseError } from 'web3-errors';
 /* eslint-disable-next-line import/first */
 import HttpProvider from '../../src/index';
 /* eslint-disable-next-line import/first */
 import { mockGetBalanceResponse } from '../fixtures/test_data';
 
 describe('HttpProvider - implemented methods', () => {
+	const timeout = 1;
 	const jsonRpcPayload = {
 		jsonrpc: '2.0',
 		id: 42,
@@ -62,6 +63,20 @@ describe('HttpProvider - implemented methods', () => {
 			fetchMock.mockResponseOnce(JSON.stringify(mockGetBalanceResponse), { status: 400 });
 
 			await expect(httpProvider.request(jsonRpcPayload)).rejects.toThrow(ResponseError);
+		});
+
+		it('should abort requests when configured timeout is reached', async () => {
+			const timeoutProvider = new HttpProvider('http://localhost:8545', { timeout });
+			fetchMock.mockImplementationOnce(
+				async (_url, init?: RequestInit) =>
+					new Promise<Response>((_resolve, reject) => {
+						init?.signal?.addEventListener('abort', () => reject(new Error('Aborted')));
+					}),
+			);
+
+			await expect(timeoutProvider.request(jsonRpcPayload)).rejects.toThrow(
+				OperationTimeoutError,
+			);
 		});
 	});
 });
