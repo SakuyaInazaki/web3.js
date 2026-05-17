@@ -1,0 +1,26 @@
+packages/web3-providers-http/test/unit/implemented_methods.test.ts
+  s_bea4bea034c310::t_04bb08dddfb8bb 71
+  s_bea4bea034c310::t_148bb3e5079682 26,33,67-70,72-79
+packages/web3-providers-http/src/types.ts
+  s_bea4bea034c310::t_148bb3e5079682 19-20
+packages/web3-providers-http/src/index.ts
+  s_bea4bea034c310::t_1c0b1c90ac20ec 77,79,93,153,157-161,165,167,185
+  s_bea4bea034c310::t_04bb08dddfb8bb 78,150-151
+  s_bea4bea034c310::t_148bb3e5079682 29-34,80-92,94-101,149,152,154-156,162-164,166,168-184,186
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.8",
+  "base_commit_sha": "7472b0d72210c534aa7460bbb2a26a30e5b0bbeb",
+  "prompts": {},
+  "sessions": {
+    "s_bea4bea034c310": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019e3473-59a1-70f0-bd05-7d3f501bad45",
+        "model": "gpt-5.5"
+      },
+      "human_author": "Sakimi <hayahane993@gmail.com>"
+    }
+  }
+}
